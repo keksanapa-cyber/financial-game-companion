@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Financial Game Companion</title>
+    <meta name="theme-color" content="#126d73" />
+    <meta
+      name="description"
+      content="A lightweight companion sheet for financial board game sessions."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css?v=20260530-2" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Companion sheet</p>
+          <h1>Financial Game Companion</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="exportButton" type="button">Export</button>
+          <button class="danger-button" id="resetButton" type="button">Reset</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Player summary">
+        <article class="metric">
+          <span>Monthly cashflow</span>
+          <strong id="cashflowValue">$0</strong>
+        </article>
+        <article class="metric">
+          <span>Passive income</span>
+          <strong id="passiveIncomeValue">$0</strong>
+        </article>
+        <article class="metric">
+          <span>Total expenses</span>
+          <strong id="totalExpensesValue">$0</strong>
+        </article>
+        <article class="metric goal-metric">
+          <span>Goal progress</span>
+          <strong id="goalValue">0%</strong>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <form class="panel" id="playerForm">
+          <div class="panel-heading">
+            <h2>Карточка игрока</h2>
+            <span id="saveStatus">Saved</span>
+          </div>
+
+          <label>
+            Имя игрока
+            <input id="playerName" autocomplete="off" placeholder="Например, Kirill" />
+          </label>
+
+          <div class="two-col">
+            <label>
+              Профессия
+              <input id="profession" autocomplete="off" placeholder="Engineer" />
+            </label>
+            <label>
+              Paycheck
+              <input id="paycheck" inputmode="decimal" type="number" min="0" step="10" />
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              Savings
+              <input id="savings" inputmode="decimal" type="number" min="0" step="10" />
+            </label>
+            <label>
+              Target passive income
+              <input id="targetPassiveIncome" inputmode="decimal" type="number" min="0" step="10" />
+            </label>
+          </div>
+
+          <label>
+            Dream / цель
+            <input id="dream" autocomplete="off" placeholder="Куда хочу выйти в игре" />
+          </label>
+        </form>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Доходы и расходы</h2>
+          </div>
+
+          <div class="row-list" id="incomeList"></div>
+          <form class="inline-form" id="incomeForm">
+            <input name="name" placeholder="Источник дохода" required />
+            <input name="amount" inputmode="decimal" type="number" min="0" step="10" placeholder="Сумма" required />
+            <button type="submit">Add</button>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="row-list" id="expenseList"></div>
+          <form class="inline-form" id="expenseForm">
+            <input name="name" placeholder="Расход" required />
+            <input name="amount" inputmode="decimal" type="number" min="0" step="10" placeholder="Сумма" required />
+            <button type="submit">Add</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Активы</h2>
+            <span id="assetTotal">$0</span>
+          </div>
+
+          <div class="row-list" id="assetList"></div>
+          <form class="asset-form" id="assetForm">
+            <input name="name" placeholder="Актив" required />
+            <input name="value" inputmode="decimal" type="number" min="0" step="10" placeholder="Value" required />
+            <input name="income" inputmode="decimal" type="number" min="0" step="10" placeholder="Income" required />
+            <button type="submit">Add</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Обязательства</h2>
+            <span id="liabilityTotal">$0</span>
+          </div>
+
+          <div class="row-list" id="liabilityList"></div>
+          <form class="asset-form" id="liabilityForm">
+            <input name="name" placeholder="Liability" required />
+            <input name="balance" inputmode="decimal" type="number" min="0" step="10" placeholder="Balance" required />
+            <input name="payment" inputmode="decimal" type="number" min="0" step="10" placeholder="Payment" required />
+            <button type="submit">Add</button>
+          </form>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-heading">
+            <h2>Журнал ходов</h2>
+            <button class="ghost-button small" id="clearLogButton" type="button">Clear</button>
+          </div>
+
+          <form class="turn-form" id="turnForm">
+            <select name="type" aria-label="Turn type">
+              <option>Paycheck</option>
+              <option>Deal</option>
+              <option>Market</option>
+              <option>Doodad</option>
+              <option>Charity</option>
+              <option>Other</option>
+            </select>
+            <input name="text" placeholder="Что произошло в реальной игре" required />
+            <button type="submit">Log</button>
+          </form>
+
+          <ol class="turn-log" id="turnLog"></ol>
+        </section>
+      </section>
+    </main>
+
+    <template id="moneyRowTemplate">
+      <div class="money-row">
+        <div>
+          <strong data-name></strong>
+          <span data-detail></span>
+        </div>
+        <button type="button" aria-label="Remove">×</button>
+      </div>
+    </template>
+
+    <script src="./app.js?v=20260530-2"></script>
+  </body>
+</html>
